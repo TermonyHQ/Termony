@@ -1,8 +1,8 @@
 include ../utils/Makefrag
 
-SOURCE_URL = https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz
-SOURCE_FILE = zstd-1.5.7.tar.gz
-SOURCE_DIR = zstd-1.5.7
+SOURCE_URL = https://github.com/facebook/zstd/releases/download/v1.6.0/zstd-1.6.0.tar.gz
+SOURCE_FILE = zstd-1.6.0.tar.gz
+SOURCE_DIR = zstd-1.6.0
 # avoid clashing existing build folder
 BUILD_DIR = build-zstd
 PATCH_SOURCE = cd temp/$(SOURCE_DIR) && cat ../../0001-qsort.diff | patch -Np1
