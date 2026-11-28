@@ -1,8 +1,8 @@
 include ../utils/Makefrag
 
-SOURCE_URL = https://github.com/zeux/volk/archive/refs/tags/1.4.304.tar.gz
-SOURCE_FILE = 1.4.304.tar.gz
-SOURCE_DIR = volk-1.4.304
+SOURCE_URL = https://github.com/zeux/volk/archive/refs/tags/1.4.350.tar.gz
+SOURCE_FILE = 1.4.350.tar.gz
+SOURCE_DIR = volk-1.4.350
 CMAKE_ARGS = -DCMAKE_INSTALL_PREFIX=$(PREFIX) \
 	-DCMAKE_PREFIX_PATH=$(shell pwd)/../sysroot \
 	-DCMAKE_SYSTEM_NAME=Linux \

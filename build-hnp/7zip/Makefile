@@ -1,5 +1,5 @@
 include ../utils/Makefrag
-VERSION=26.00
+VERSION=26.06
 
 all: download/$(VERSION).tar.gz
 	rm -rf temp build
