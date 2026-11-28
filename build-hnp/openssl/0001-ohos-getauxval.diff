@@ -1,28 +1,28 @@
-diff --git a/crypto/armcap.c b/crypto/armcap.c
-index 091f24d840..43ad743d97 100644
 --- a/crypto/armcap.c
 +++ b/crypto/armcap.c
-@@ -67,6 +67,9 @@ uint32_t OPENSSL_rdtsc(void)
- #   include <sys/auxv.h>
- #   define OSSL_IMPLEMENT_GETAUXVAL
- #  endif
-+# elif defined(__OHOS__)
-+#  include <sys/auxv.h>
-+#  define OSSL_IMPLEMENT_GETAUXVAL
- # elif defined(__ANDROID_API__)
- /* see https://developer.android.google.cn/ndk/guides/cpu-features */
- #  if __ANDROID_API__ >= 18
-diff --git a/crypto/uid.c b/crypto/uid.c
-index 45b63a431e..cc69762a0a 100644
+@@ -94,6 +94,11 @@
+     return val;
+ }
+ #endif
++#endif
++
++#if defined(__OHOS__)
++#include <sys/auxv.h>
++#define OSSL_IMPLEMENT_GETAUXVAL
+ #endif
+ 
+ /*
 --- a/crypto/uid.c
 +++ b/crypto/uid.c
-@@ -36,6 +36,9 @@ int OPENSSL_issetugid(void)
- #   include <sys/auxv.h>
- #   define OSSL_IMPLEMENT_GETAUXVAL
- #  endif
-+# elif defined(__OHOS__)
-+#  include <sys/auxv.h>
-+#  define OSSL_IMPLEMENT_GETAUXVAL
- # elif defined(__ANDROID_API__)
- /* see https://developer.android.google.cn/ndk/guides/cpu-features */
- #  if __ANDROID_API__ >= 18
+@@ -44,6 +44,11 @@
+ #endif
+ #endif
+ 
++#if defined(__OHOS__)
++#include <sys/auxv.h>
++#define OSSL_IMPLEMENT_GETAUXVAL
++#endif
++
+ int OPENSSL_issetugid(void)
+ {
+ #ifdef OSSL_IMPLEMENT_GETAUXVAL
