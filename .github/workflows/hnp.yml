@@ -45,6 +45,13 @@ jobs:
                               git flex bison bash make autoconf libcurl4-openssl-dev tcl \
                               gettext zip pigz meson liblzma-dev
 
+      # glib requires meson >= 1.4, newer than the one in Ubuntu 24.04
+      - name: Install Meson
+        run: |
+          python3 -m venv /tmp/meson-venv
+          /tmp/meson-venv/bin/pip install 'meson>=1.4'
+          echo "/tmp/meson-venv/bin" >> "$GITHUB_PATH"
+
       - name: Setup ccache
         uses: hendrikmuhs/ccache-action@v1.2
         with:

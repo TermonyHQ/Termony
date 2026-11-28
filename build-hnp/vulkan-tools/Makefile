@@ -3,9 +3,9 @@ export CMAKE_CCACHE := 1
 
 include ../utils/Makefrag
 
-SOURCE_URL = https://github.com/KhronosGroup/Vulkan-Tools/archive/refs/tags/vulkan-sdk-1.4.309.0.tar.gz
-SOURCE_FILE = vulkan-sdk-1.4.309.0.tar.gz
-SOURCE_DIR = Vulkan-Tools-vulkan-sdk-1.4.309.0
+SOURCE_URL = https://github.com/KhronosGroup/Vulkan-Tools/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz
+SOURCE_FILE = vulkan-sdk-1.4.363.0.tar.gz
+SOURCE_DIR = Vulkan-Tools-vulkan-sdk-1.4.363.0
 
 CMAKE_ARGS = -DCMAKE_INSTALL_PREFIX=$(PREFIX) \
 	-DCMAKE_PREFIX_PATH=$(shell pwd)/../sysroot \

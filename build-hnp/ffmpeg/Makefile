@@ -2,12 +2,12 @@ include ../utils/Makefrag
 
 export PKG_CONFIG_LIBDIR := $(shell pwd)/temp/pkgconfig:$(PKG_CONFIG_LIBDIR)
 
-all: download/ffmpeg-8.0.tar.xz ohos_config.sh
+all: download/ffmpeg-9.1.tar.xz ohos_config.sh
 	rm -rf temp build
 	mkdir -p temp/build temp/pkgconfig build/bin
 
-	cd temp && tar vxf ../download/ffmpeg-8.0.tar.xz
-	cd temp && mv ffmpeg-8.0 src
+	cd temp && tar vxf ../download/ffmpeg-9.1.tar.xz
+	cd temp && mv ffmpeg-9.1 src
 
 	# fix script permission
 	cd temp/src && cp ../../ohos_config.sh . && chmod +x ./ffbuild/*.sh
@@ -30,6 +30,6 @@ all: download/ffmpeg-8.0.tar.xz ohos_config.sh
 	mkdir -p ../sysroot/bin
 	cp -rfv build$(PREFIX)/. ../sysroot | tee file.lst
 
-download/ffmpeg-8.0.tar.xz:
+download/ffmpeg-9.1.tar.xz:
 	mkdir -p download
-	cd download && $(WGET) -O ffmpeg-8.0.tar.xz https://ffmpeg.org/releases/ffmpeg-8.0.tar.xz
+	cd download && $(WGET) -O ffmpeg-9.1.tar.xz https://ffmpeg.org/releases/ffmpeg-9.1.tar.xz

@@ -26,4 +26,4 @@ all: download/glib
 
 download/glib:
 	mkdir -p download
-	cd download && rm -rf glib && git clone -b 2.82.0 --recursive --depth=1 https://gitlab.gnome.org/GNOME/glib.git
+	cd download && rm -rf glib && git clone -b 2.90.2 --recursive --depth=1 https://github.com/GNOME/glib.git

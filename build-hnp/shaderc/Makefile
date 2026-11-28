@@ -1,8 +1,8 @@
 include ../utils/Makefrag
 
-SOURCE_URL = https://github.com/google/shaderc/archive/refs/tags/v2025.3.tar.gz
-SOURCE_FILE = v2025.3.tar.gz
-SOURCE_DIR = shaderc-2025.3
+SOURCE_URL = https://github.com/google/shaderc/archive/refs/tags/v2026.4.tar.gz
+SOURCE_FILE = v2026.4.tar.gz
+SOURCE_DIR = shaderc-2026.4
 
 PATCH_SOURCE = make subproject
 
