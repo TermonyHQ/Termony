@@ -214,17 +214,32 @@ struct Index {
     }
     .height('100%')
     .onTouch((event: TouchEvent) => {
-      // hilog.info(DOMAIN, 'testTag', 'Got touch: %{public}s', JSON.stringify(event));
-      for (let touch of event.touches) {
-        if (touch.type === TouchType.Down) {
-          this.touchState.set(touch.id, touch.y);
-        } else if (touch.type === TouchType.Move) {
-          // we use pixels, convert from vp to px
-          let offset = vp2px(this.touchState.get(touch.id) as number - touch.y);
-          this.touchState.set(touch.id, touch.y);
-          // hilog.info(DOMAIN, 'testTag', 'Got touch offset: %{public}d', offset);
-          testNapi.scroll(offset);
+      if (event.type === TouchType.Cancel) {
+        this.touchState.clear();
+        return;
+      }
+      if (event.type === TouchType.Up) {
+        for (let touch of event.changedTouches) {
+          this.touchState.delete(touch.id);
         }
+        return;
+      }
+      // Average the movement of the fingers that already have a sample: adding
+      // or lifting a finger must not scroll, and fingers moving together must
+      // scroll once by the distance they share.
+      let distance = 0;
+      let count = 0;
+      for (let touch of event.touches) {
+        let previous = this.touchState.get(touch.id);
+        this.touchState.set(touch.id, touch.y);
+        if (event.type === TouchType.Move && previous !== undefined) {
+          distance += previous - touch.y;
+          count++;
+        }
+      }
+      if (count > 0 && distance !== 0) {
+        // we use pixels, convert from vp to px
+        testNapi.scroll(vp2px(distance / count));
       }
     })
     // it is after IME
